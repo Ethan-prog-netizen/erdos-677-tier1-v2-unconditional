@@ -3,6 +3,7 @@ import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.Algebra.Ring.Nat
 import Mathlib.Order.Interval.Finset.Nat
 import Erdos677Core
+import Erdos677K3K4.K4
 
 /-!
 # Direct FormalConjectures adapter (Erdős #677) — compiled inside a formal-conjectures checkout
@@ -50,6 +51,22 @@ theorem erdos_677_linear_shift_C2_fc (m n k : ℕ) (hk : 432 ≤ k) (hmn : m ≥
   rw [← L_eq_fc_lcmInterval, ← L_eq_fc_lcmInterval]
   exact Erdos677Core.erdos_677_linear_shift_C2 hk hmn hD hm_lo
 
+theorem L_four_eq_L4 (m : ℕ) : Erdos677Core.L 4 m = Erdos677K3K4.L4 m := by
+  have h1 : Erdos677Core.L 1 m = m + 1 := Erdos677Core.L_one m
+  change Nat.lcm (Nat.lcm (Nat.lcm (Erdos677Core.L 1 m) (m + 1 + 1)) (m + 2 + 1)) (m + 3 + 1) =
+         Nat.lcm (Nat.lcm (Nat.lcm (m + 1) (m + 2)) (m + 3)) (m + 4)
+  rw [h1]
+
+/-- k = 4, overlapping blocks allowed (`m ≥ n + 2`). -/
+theorem erdos_677_k4_strong_fc (m n : ℕ) (hmn : m ≥ n + 2) :
+    Finset.lcmInterval m 4 ≠ Finset.lcmInterval n 4 := by
+  rw [← L_eq_fc_lcmInterval, ← L_eq_fc_lcmInterval, L_four_eq_L4, L_four_eq_L4]
+  exact Erdos677K3K4.erdos_677_k4_strong m n hmn
+
+theorem erdos_677_k4_fc (m n : ℕ) (hmn : m ≥ n + 4) :
+    Finset.lcmInterval m 4 ≠ Finset.lcmInterval n 4 :=
+  erdos_677_k4_strong_fc m n (by omega)
+
 end Erdos677Tier1FCAdapter
 
 #print axioms Erdos677Tier1FCAdapter.L_eq_fc_lcmInterval
@@ -58,3 +75,5 @@ end Erdos677Tier1FCAdapter
 #print axioms Erdos677Tier1FCAdapter.erdos_677_adjacent_all_k_fc
 #print axioms Erdos677Tier1FCAdapter.erdos_677_of_large_shift_fc
 #print axioms Erdos677Tier1FCAdapter.erdos_677_linear_shift_C2_fc
+#print axioms Erdos677Tier1FCAdapter.erdos_677_k4_strong_fc
+#print axioms Erdos677Tier1FCAdapter.erdos_677_k4_fc

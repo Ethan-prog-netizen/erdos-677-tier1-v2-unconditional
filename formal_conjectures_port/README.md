@@ -19,3 +19,9 @@ name = "Erdos677Tier1FCAdapter"
 ```
 
 NOT yet ported to 4.33.1 (still only in the Lean 4.14.0 core + Mathlib v4.14.0 bridge): k = 4 (`Erdos677K3K4`: Jacobi/Pell, many API renames), CRT-adversary, nearly-CRT, minimal-smooth, Bilu–Tichy, Hanson/Nair lower-beta modules.
+
+## Update: k = 4 ported and compiled inside FC
+
+`Erdos677K3K4/{Jacobi,K4Pell,K4}.lean` (ported to Lean v4.33.1 with lemma renames `Int.ofNat_*`→`Int.natCast_*`, `List.mem_cons_self`, `let`-variable shadowing) are added as lean_lib `Erdos677K3K4` in the FC checkout (commit `4b7f4eea89c40e7bcb940da6d0e40c176664767d`).
+`lake build Erdos677Tier1FCAdapter` → Build completed successfully (819 jobs). Axioms of `erdos_677_k1_fc`, `k2_fc`, `k4_fc` (m ≥ n+4), `k4_strong_fc` (m ≥ n+2), `adjacent_all_k_fc`, `of_large_shift_fc`, `linear_shift_C2_fc`: only {propext, Classical.choice, Quot.sound}. All stated with FC's own `Finset.lcmInterval`.
+(`lakefile.fc-snippet.toml.txt` is the FC lakefile used, for reference.)

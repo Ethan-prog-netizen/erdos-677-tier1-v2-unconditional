@@ -1,5 +1,7 @@
 # Erdős Problem #677 — Lean 4 formalization of partial results (Tier 1 v2, narrowed)
 
+> **FC-compiled (Lean 4.33.1, FC commit 4b7f4eea):** k=1, k=2, k=4 (incl. overlapping m ≥ n+2), adjacent blocks, large-shift and linear-shift C2 — see `formal_conjectures_port/`.
+
 **Target (`FormalConjectures/ErdosProblems/677.lean`):** for all `k > 0`, `m ≥ n + k`: `lcm(m+1..m+k) ≠ lcm(n+1..n+k)`.
 
 ## What this package claims (and nothing more)
