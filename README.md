@@ -23,6 +23,18 @@ All theorems below are formally verified in **pure `Init`-only Lean 4.14.0** (ze
 - **General $k = 3$ (`Erdos677Tier1.k3_reduction`):** Conditional on the explicit hypothesis `Erdos677K3K4.K3CurveHypothesis` (integral points on the rank-$\ge 1$ elliptic curve). Unconditional $k = 3$ results in this repo are the $p$-adic reduction, the Weierstrass map, even-shift elimination (`erdos_677_k3_even_diff`), and the minimal-smooth-LCM closure (`erdos_677_k3_minimal_smooth`).
 - **Fixed-$k$ Finiteness Bridge (`Erdos677Tier1V2.erdos677_fixed_k_finiteness_bridge`):** Cleanly takes Bilu–Tichy (2000, Theorem 1.1) and the bounded-ratio reduction as explicit theorem hypotheses; the algebraic elimination of all 5 standard pair families (`not_bilu_tichy_standard_pair_all_k_ge_3`) is 100% unconditional.
 
+
+## Prior work & attribution (please read)
+
+- **Lengths k = 3 and k = 4 were proved in print by Payam Danesh and Raoul Bianchetti** (*IJMTT* 72(9), September 2026), who also reduced k = 5 and 6 to genus-2 quotient curves. The k = 4 closure formalized here (`erdos_677_k4`, `erdos_677_k4_strong`) is a Lean formalization of a result already in the literature, **not a new result**, and nothing in this pack claims priority over Danesh–Bianchetti for k = 3 or k = 4. This pack does **not** close general k = 3 (see below). Attribution as recorded on erdosproblemaday.com/day/677-lcm-bridge (1 Dec 2026 correction).
+- Adjacent blocks m = n + k use Sylvester–Schur / Bertrand-type arguments (Erdős 1932/1934, Nagura), formalized from scratch here.
+- Hanson (lcm(1..n) < 3^n) and Nair (lcm(1..n) >= 2^(n-1)) are classical.
+- Other public k = 5 / k = 6 claims exist (MaxwellLaw/erdos-677-research; k4its1t/erdos-677-length-five; T. Julsgaard preprint). They are **not** used or verified here.
+
+## Direct FormalConjectures adapter (`formal_conjectures_adapter/`)
+
+`Erdos677Tier1V2FCAdapter.lean` imports `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset` and states the results with the imported `Finset.lcmInterval` (no local redefinition). It is meant to be dropped into a formal-conjectures checkout. It was type-checked only against Mathlib v4.14.0 with a ℕ-specialized shim of `Finset.lcmInterval` (see `formal_conjectures_adapter/fc_shim_check/`), not against the live formal-conjectures repository (which uses a newer toolchain).
+
 ## Verification
 
 ```bash
@@ -39,5 +51,6 @@ lake update && lake exe cache get && lake build
 
 ## Independent audit log (Lean 4.14.0 / Mathlib v4.14.0)
 - Core: `lake clean && lake build` exit 0, 0 warnings; `scripts/audit_tier1_v2.py` PASS (22 files, 0 forbidden tokens, 41 theorems within `propext/Quot.sound/Classical.choice`).
-- Bridge: builds against Mathlib v4.14.0 with 0 errors; all 30 `_fc` theorems depend only on the standard three axioms.
-- Several `_fc` theorems carry explicit side hypotheses (e.g. `sharpModulus k ∣ m - n`, nearly-CRT corridor conditions, `MinimalSmoothLCM`); each is a restricted case, not the general statement.
+- Bridge: builds against Mathlib v4.14.0, 0 errors; all 30 `_fc` theorems use only the standard three axioms.
+- FC adapter: 5 theorems type-check against a ℕ-specialized shim (not the live formal-conjectures repo).
+- Several `_fc` theorems carry explicit side hypotheses (e.g. `sharpModulus k ∣ m - n`, nearly-CRT corridor conditions, `MinimalSmoothLCM`); each is a restricted case.
