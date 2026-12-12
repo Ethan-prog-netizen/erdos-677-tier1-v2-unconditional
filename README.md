@@ -31,7 +31,11 @@ All theorems below are formally verified in **pure `Init`-only Lean 4.14.0** (ze
 - Hanson (lcm(1..n) < 3^n) and Nair (lcm(1..n) >= 2^(n-1)) are classical.
 - Other public k = 5 / k = 6 claims exist (MaxwellLaw/erdos-677-research; k4its1t/erdos-677-length-five; T. Julsgaard preprint). They are **not** used or verified here.
 
-## Direct FormalConjectures adapter (`formal_conjectures_adapter/`)
+## Built inside a live formal-conjectures checkout (`formal_conjectures_port/`)
+
+A subset (k = 1, 2, adjacent blocks, large shift, linear shift C = 2) is ported to Lean/Mathlib v4.33.1 and **compiles inside `google-deepmind/formal-conjectures`**, using its own `Finset.lcmInterval`. See `formal_conjectures_port/README.md`. The k = 4 and V2-only modules are not ported.
+
+## Direct FormalConjectures adapter, v4.14.0 shim (`formal_conjectures_adapter/`)
 
 `Erdos677Tier1V2FCAdapter.lean` imports `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset` and states the results with the imported `Finset.lcmInterval` (no local redefinition). It is meant to be dropped into a formal-conjectures checkout. It was type-checked only against Mathlib v4.14.0 with a ℕ-specialized shim of `Finset.lcmInterval` (see `formal_conjectures_adapter/fc_shim_check/`), not against the live formal-conjectures repository (which uses a newer toolchain).
 
