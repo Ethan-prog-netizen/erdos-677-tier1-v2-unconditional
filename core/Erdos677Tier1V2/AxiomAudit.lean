@@ -8,7 +8,7 @@ standard core axioms (`propext`, `Quot.sound`, `Classical.choice`) with zero
 `sorryAx`, zero custom `axiom`, and zero `Lean.ofReduceBool`/`Lean.trustCompiler`.
 -/
 
--- Tier 1 v1 headline theorems (19 audited here; note `k3_reduction` is conditional on `K3CurveHypothesis`)
+-- Tier 1 v1 headline theorems (19 audited here; `k3_reduction` is the unconditional p-adic reduction)
 #print axioms Erdos677.dvd_L_of_Ioc
 #print axioms Erdos677.L_dvd_of_forall_Ioc
 #print axioms Erdos677.L_dvd_iff
@@ -51,4 +51,3 @@ standard core axioms (`propext`, `Quot.sound`, `Classical.choice`) with zero
 #print axioms Erdos677Tier1V2.minimal_smooth_shift_floor
 #print axioms Erdos677Tier1V2.erdos_677_k3_minimal_smooth
 #print axioms Erdos677Tier1V2.not_bilu_tichy_standard_pair_all_k_ge_3
-#print axioms Erdos677Tier1V2.erdos677_fixed_k_finiteness_bridge

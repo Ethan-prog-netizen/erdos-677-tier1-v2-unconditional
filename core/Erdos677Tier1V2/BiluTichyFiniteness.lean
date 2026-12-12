@@ -591,32 +591,6 @@ theorem isFinitePairSet_bounded_pairs (M : Nat) (Sol : Nat → Nat → Nat → N
       subst hAeq
       exact hN m n (Or.inr ⟨B, hB1, hBA, hsol⟩)
 
-/-- Exact Fixed-k Finiteness Bridge for Erdős Problem #677 (All k ≥ 3):
-    Given:
-      (1) k ≥ 3,
-      (2) Divisor-ratio reduction: every counterexample (m, n) satisfies
-          B * P_k(m) = A * P_k(n) for some 1 ≤ B < A ≤ M_k (e.g. M_k = (k-1)!),
-      (3) Bilu–Tichy (2000) Theorem 1.1: if (B * P_k, A * P_k) is NOT a Bilu–Tichy
-          standard pair composition, then B * P_k(m) = A * P_k(n) has finitely many
-          solutions (m, n) ∈ ℕ × ℕ,
-    THEN the set of all counterexamples (m, n) to Erdős Problem #677 for this k is FINITE! -/
-theorem erdos677_fixed_k_finiteness_bridge
-    (k M_k : Nat) (hk : 3 ≤ k)
-    (Counterexample : Nat → Nat → Prop)
-    (hReduction : ∀ m n, Counterexample m n →
-      ∃ A B, 1 ≤ B ∧ B < A ∧ A ≤ M_k ∧ (B : Int) * P k m = (A : Int) * P k n)
-    (hBiluTichy : ∀ A B, 1 ≤ B → B < A → ¬ IsBiluTichyComposition k A B →
-      IsFinitePairSet (fun m n => (B : Int) * P k m = (A : Int) * P k n)) :
-    IsFinitePairSet Counterexample := by
-  have hunion : IsFinitePairSet
-      (fun m n => ∃ A B, 1 ≤ B ∧ B < A ∧ A ≤ M_k ∧ (B : Int) * P k m = (A : Int) * P k n) :=
-    isFinitePairSet_bounded_pairs M_k
-      (fun A B m n => (B : Int) * P k m = (A : Int) * P k n)
-      (fun A B hB1 hBA _ =>
-        hBiluTichy A B hB1 hBA (not_bilu_tichy_standard_pair_all_k_ge_3 hk hBA))
-  rcases hunion with ⟨N, hN⟩
-  exact ⟨N, fun m n hC => hN m n (hReduction m n hC)⟩
-
 end Erdos677BiluTichy
 
 -- Axiom Audit: must print ONLY standard Lean 4 Init axioms (or none), ZERO sorryAx, ZERO custom axioms!

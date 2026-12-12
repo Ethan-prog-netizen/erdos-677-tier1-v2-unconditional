@@ -75,8 +75,8 @@ def main() -> int:
         return aud.returncode
 
     lines = [ln.strip() for ln in aud.stdout.splitlines() if ln.strip()]
-    if len(lines) != 41:
-        print(f"  ERROR: Expected 41 axiom audit lines, got {len(lines)}.")
+    if len(lines) != 40:
+        print(f"  ERROR: Expected 40 axiom audit lines, got {len(lines)}.")
         return 1
     for ln in lines:
         m = re.search(r"depends on axioms: \[(.*?)\]", ln)

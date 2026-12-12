@@ -23,14 +23,13 @@ pure `Init`-only unconditional formalizations onto the single canonical definiti
 5. `MinimalSmoothLCM` (Prompt 213): Minimal-smooth-LCM residue exclusion, ratio ceiling,
    zero-loss shift floor `(m+1)^k < D^(2k-1)`, and exact `k = 3` closure on this subfamily.
 6. `BiluTichyFiniteness` (Prompt 211): Unconditional elimination of all 5 Bilu-Tichy
-   standard pair families for `(B * P_k(x), A * P_k(y))` for all `k ≥ 3`, plus a clean
-   hypothesis-explicit fixed-`k` finiteness bridge.
+   standard pair families for `(B * P_k(x), A * P_k(y))` for all `k ≥ 3`, (the earlier
+   hypothesis-taking finiteness bridge has been REMOVED from this pack).
 
 Honesty note: This is a verified collection of partial results toward Erdős Problem #677,
-NOT a proof of the full open conjecture. In particular, general `k = 3` remains conditional
-on `Erdos677K3K4.K3CurveHypothesis` (while the minimal-smooth-LCM subfamily of `k = 3` is
-closed unconditionally below), and `erdos677_fixed_k_finiteness_bridge` takes Bilu-Tichy
-(2000, Theorem 1.1) and the bounded-ratio reduction as explicit hypotheses.
+NOT a proof of the full open conjecture. General `k = 3` is NOT claimed
+(only the even-shift and minimal-smooth-LCM subfamilies, proved unconditionally below). All
+conditional theorems (`K3CurveHypothesis`, Bilu-Tichy finiteness bridge) have been removed.
 -/
 
 namespace Erdos677Tier1V2
@@ -188,17 +187,5 @@ theorem not_bilu_tichy_standard_pair_all_k_ge_3 {k A B : Nat}
     (hk : 3 ≤ k) (hAB : B < A) :
     ¬ Erdos677BiluTichy.IsBiluTichyComposition k A B :=
   Erdos677BiluTichy.not_bilu_tichy_standard_pair_all_k_ge_3 hk hAB
-
-theorem erdos677_fixed_k_finiteness_bridge
-    (k M_k : Nat) (hk : 3 ≤ k)
-    (Counterexample : Nat → Nat → Prop)
-    (hReduction : ∀ m n, Counterexample m n →
-      ∃ A B, 1 ≤ B ∧ B < A ∧ A ≤ M_k ∧
-        (B : Int) * Erdos677BiluTichy.P k m = (A : Int) * Erdos677BiluTichy.P k n)
-    (hBiluTichy : ∀ A B, 1 ≤ B → B < A → ¬ Erdos677BiluTichy.IsBiluTichyComposition k A B →
-      Erdos677BiluTichy.IsFinitePairSet
-        (fun m n => (B : Int) * Erdos677BiluTichy.P k m = (A : Int) * Erdos677BiluTichy.P k n)) :
-    Erdos677BiluTichy.IsFinitePairSet Counterexample :=
-  Erdos677BiluTichy.erdos677_fixed_k_finiteness_bridge k M_k hk Counterexample hReduction hBiluTichy
 
 end Erdos677Tier1V2

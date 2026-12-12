@@ -15,10 +15,8 @@ Bridges `Erdos677.L k n` from `../core` to the exact `Finset.lcmInterval` defini
 
 Scope: Verified partial results toward Erdős Problem #677 (NOT a proof of the full open
 conjecture). Every theorem in this bridge file is 100% unconditional (zero `sorry`, zero
-custom `axiom`, zero hypothesis bundles). General `k = 3` (which depends on
-`Erdos677K3K4.K3CurveHypothesis`) and `erdos677_fixed_k_finiteness_bridge` (which takes
-Bilu-Tichy 2000, Theorem 1.1 as an explicit hypothesis) live in `../core` and are
-explicitly marked conditional in `README.md`.
+custom `axiom`, zero hypothesis bundles). General `k = 3` is not claimed, and the earlier
+conditional theorems (`K3CurveHypothesis`, Bilu-Tichy finiteness bridge) have been removed.
 -/
 
 namespace Erdos677Tier1V2MathlibBridge

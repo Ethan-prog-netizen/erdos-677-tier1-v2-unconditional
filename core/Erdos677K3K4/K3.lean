@@ -19,8 +19,8 @@ Proves completely from scratch:
    `E : Y^2 = T^3 - 12*T + 20` (`T = (6v + 4z)/z`, `Y = 6/z`):
    `36 * z = (6 * v + 4 * z)^3 - 12 * (6 * v + 4 * z) * z^2 + 20 * z^3`.
 4. `k3_overlap_collision`: Verifies the overlapping collision `L3 3 = L3 2 = 60` (`(u, v) = (5, 4)`).
-5. `erdos_677_k3`: Isolates the single classical rank-1 integral-points theorem (`K3CurveHypothesis`)
-   as an explicit theorem hypothesis (zero custom axioms!) and derives `L3 m ≠ L3 n` for `m ≥ n + 3`.
+(General `k = 3` is NOT claimed: the earlier conditional theorem `erdos_677_k3` and its
+hypothesis `K3CurveHypothesis` have been removed from this pack.)
 -/
 
 namespace Erdos677K3K4
@@ -356,22 +356,5 @@ theorem k3_weierstrass_map {u v : Nat} (hv : 2 ≤ v)
 theorem k3_overlap_collision :
     L3 3 = 60 ∧ L3 2 = 60 ∧ 5 * (5 * 5 - 1) = 2 * 4 * (4 * 4 - 1) := by
   decide
-
-/-- **Isolated Classical Arithmetic Hypothesis for `k = 3`:**
-    Because `E : Y^2 = T^3 - 12*T + 20` has positive Mordell–Weil rank (`≥ 1`; e.g.,
-    `P = (-2, -6)` has infinite order with `6P = (-4, 2)` corresponding to `(u, v) = (5, 4)`),
-    classifying the integral points of `u(u^2 - 1) = 2v(v^2 - 1)` requires an external
-    Baker / elliptic-logarithm / cubic Thue–Mahler theorem. We isolate that single statement
-    here as an explicit hypothesis rather than introducing any custom `axiom`. -/
-def K3CurveHypothesis : Prop :=
-  ∀ u v : Nat, u ≥ v + 3 → v ≥ 2 → u * (u * u - 1) ≠ 2 * v * (v * v - 1)
-
-/-- **Erdős Problem #677 for `k = 3`** (unconditional `p`-adic reduction + explicit isolated
-    rank-1 integral-points hypothesis `K3CurveHypothesis`). -/
-theorem erdos_677_k3 (h_curve : K3CurveHypothesis) (m n : Nat) (hmn : m ≥ n + 3) :
-    L3 m ≠ L3 n := by
-  intro heq
-  obtain ⟨_, _, _, _, _, hcurve, _, _⟩ := k3_reduction (by omega : n < m) heq
-  exact h_curve (m + 2) (n + 2) (by omega) (by omega) hcurve
 
 end Erdos677K3K4
